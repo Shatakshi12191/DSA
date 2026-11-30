@@ -3,13 +3,13 @@ public:
     int findJudge(int n, vector<vector<int>>& trust) {
         vector<int>inDegree(n+1,0);
         vector<int>outDegree(n+1,0);
-        for(int i = 0 ; i < trust.size() ; i++){
+        for(int i = 0; i < trust.size() ;i++){
             int a = trust[i][0];
             int b = trust[i][1];
             outDegree[a]++;
             inDegree[b]++;
         }
-        for(int i = 1 ; i <= n ; i++){
+        for(int i = 1 ; i < inDegree.size();i++){
             if(inDegree[i] == n-1 && outDegree[i] == 0){
                 return i;
             }
